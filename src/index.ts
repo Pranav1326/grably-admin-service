@@ -3,6 +3,8 @@ import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { prettyJSON } from 'hono/pretty-json';
 import { env } from './config/env';
+import userRoutes from './routes/user.routes';
+import shopkeeperRoutes from './routes/shopkeeper.routes';
 
 const app = new Hono();
 
@@ -33,6 +35,8 @@ app.get('/health', (c) => {
 });
 
 // API routes
+app.route('/api/users', userRoutes);
+app.route('/api/shopkeepers', shopkeeperRoutes);
 
 // 404 handler
 app.notFound((c) => {
