@@ -3,6 +3,8 @@ import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { prettyJSON } from 'hono/pretty-json';
 import { env } from './config/env';
+import authRoutes from './routes/auth.routes';
+import adminRoutes from './routes/admin.routes';
 import userRoutes from './routes/user.routes';
 import shopkeeperRoutes from './routes/shopkeeper.routes';
 
@@ -35,6 +37,8 @@ app.get('/health', (c) => {
 });
 
 // API routes
+app.route('/api/auth', authRoutes);
+app.route('/api/admins', adminRoutes);
 app.route('/api/users', userRoutes);
 app.route('/api/shopkeepers', shopkeeperRoutes);
 

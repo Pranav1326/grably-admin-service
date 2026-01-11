@@ -5,6 +5,7 @@ const userRoutes = new Hono();
 
 // User management routes
 userRoutes.get('/', userController.getUsers);
+userRoutes.post('/', userController.createUser);
 userRoutes.get('/:id', userController.getUser);
 userRoutes.put('/:id', userController.updateUser);
 userRoutes.delete('/:id', userController.deleteUser);
